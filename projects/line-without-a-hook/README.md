@@ -1,4 +1,4 @@
-# Line Without a Hook
+# Line Without a Hook / Ricky Montgomery
 
 [![Animated preview](preview.gif)](preview.mp4)
 

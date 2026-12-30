@@ -1,4 +1,4 @@
-# Circe
+# Circe / Zak Azoury
 
 [![Animated preview](preview.gif)](preview.mp4)
 

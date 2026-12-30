@@ -1,4 +1,4 @@
-# Yellow
+# Yellow / Coldplay
 
 [![Animated preview](preview.gif)](preview.mp4)
 

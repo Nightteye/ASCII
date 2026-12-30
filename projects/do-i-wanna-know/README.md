@@ -1,4 +1,4 @@
-# Do I Wanna Know?
+# Do I Wanna Know? / Arctic Monkeys
 
 [![Animated preview](preview.gif)](preview.mp4)
 
