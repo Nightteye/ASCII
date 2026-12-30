@@ -336,7 +336,6 @@ function setup(src){
  shader=new T.ShaderMaterial({uniforms,vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:frag})
  scene.add(new T.Mesh(new T.PlaneGeometry(2,2),shader))
  const gc=gl.getContext()
- console.log(gc.getParameter(gc.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL))
 }
 // Seconds, magnification, aim on the cover, bank, relief, screen offset.
 // Keep the optical axis on the pupil through the whole astronomical passage.
@@ -674,6 +673,3 @@ function draw(i,bass,air){
  if(t>28.73){c.fillStyle='rgba(0,0,0,'+(1-fade)+')';c.fillRect(0,0,1080,1920)}
  return canvas.toDataURL('image/jpeg',.987).split(',')[1]
 }
-
-
-

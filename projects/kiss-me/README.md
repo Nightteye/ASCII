@@ -1,23 +1,25 @@
 # Kiss Me
 
-[![Animated preview](preview.gif)](preview.mp4)
+An old map unfolds. Follow the dotted line to the oak and the swing.
 
-[Play the silent preview](preview.mp4) · [Download the full silent reel](https://github.com/Nightteye/ASCII/releases/download/reels-v1/kiss-me.mp4)
+[![Kiss Me animated preview](preview.gif)](preview.mp4)
 
-## Local setup
+[Watch the preview](preview.mp4) · [Full reel, silent](https://github.com/Nightteye/ASCII/releases/download/reels-v1/kiss-me.mp4) · [All reels](../../README.md)
 
-Install Node.js 24, npm and FFmpeg with libx264. From the repository root run `npm install` and `npx playwright install chromium`. Set `BROWSER_PATH` to use another Chromium executable.
+The map lives in [map.js](songs/kiss-me-loop/map.js), the tree in [oak.js](songs/kiss-me-loop/oak.js) and the return journey in [return.js](songs/kiss-me-loop/return.js).
 
-From the repository root prepare your own local recording.
+## Run locally
+
+The loop is timed to *Kiss Me* by Sixpence None the Richer. Use your own full recording.
+
+Follow the [setup instructions](../../README.md#run-locally) once. Start in the repository root and replace the example paths with your own.
 
 ```powershell
-node prepare.mjs kiss-me "C:/Music/song.flac"
+node prepare.mjs kiss-me "./media/song.flac"
 Set-Location projects/kiss-me
 npm run preview
 ```
 
-Run npm run render to export the full movie. Preparation and rendering write local files in this project.
+From this project folder, run `npm run render` for the full export. Output goes to `renders/kiss-me-loop/`.
 
-## Rights
-
-See [LICENSE.txt](LICENSE.txt) for the creator’s terms. Music and third-party artwork are excluded and retain their respective rights. Cue timing may need adjustment for other recordings.
+[Personal use licence](LICENSE.txt) · [@worldsinwaveforms](https://www.instagram.com/worldsinwaveforms/)

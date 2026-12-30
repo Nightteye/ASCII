@@ -1,23 +1,25 @@
 # Circe / Zak Azoury
 
-[![Animated preview](preview.gif)](preview.mp4)
+The portrait starts as a handful of lines. The eye, the hair and the glow around the face move at different speeds.
 
-[Play the silent preview](preview.mp4) · [Download the full silent reel](https://github.com/Nightteye/ASCII/releases/download/reels-v1/circe.mp4)
+[![Circe / Zak Azoury animated preview](preview.gif)](preview.mp4)
 
-## Local setup
+[Watch the preview](preview.mp4) · [Full reel, silent](https://github.com/Nightteye/ASCII/releases/download/reels-v1/circe.mp4) · [All reels](../../README.md)
 
-Install Node.js 24, npm and FFmpeg with libx264. From the repository root run `npm install` and `npx playwright install chromium`. Set `BROWSER_PATH` to use another Chromium executable.
+[The drawing code](tools/circe-original.js) builds the face and light trails. [The renderer](tools/circe-solar.mjs) reads the bass and treble from the recording for each frame.
 
-From the repository root prepare your own local recording and square PNG cover.
+## Run locally
+
+Use a local recording and a square PNG of the cover. The renderer takes 30 seconds from the beginning. Set `$env:START_SECONDS` before preparation to choose a different start.
+
+Follow the [setup instructions](../../README.md#run-locally) once. Start in the repository root and replace the example paths with your own.
 
 ```powershell
-node prepare.mjs circe "C:/Music/song.flac" "C:/Pictures/cover.png"
+node prepare.mjs circe "./media/song.flac" "./media/cover.png"
 Set-Location projects/circe
 npm run preview
 ```
 
-Run npm run render to export the full movie. Preparation and rendering write local files in this project.
+From this project folder, run `npm run render` for the full export. Output goes to `renders/circe-solar/`.
 
-## Rights
-
-See [LICENSE.txt](LICENSE.txt) for the creator’s terms. Music and third-party artwork are excluded and retain their respective rights. Cue timing may need adjustment for other recordings.
+[Personal use licence](LICENSE.txt) · [@worldsinwaveforms](https://www.instagram.com/worldsinwaveforms/)

@@ -1,23 +1,25 @@
 # Last Christmas
 
-[![Animated preview](preview.gif)](preview.mp4)
+A snowflake on a bauble leads into a village. Follow the string of lights all the way back to the tree.
 
-[Play the silent preview](preview.mp4) · [Download the full silent reel](https://github.com/Nightteye/ASCII/releases/download/reels-v1/last-christmas.mp4)
+[![Last Christmas animated preview](preview.gif)](preview.mp4)
 
-## Local setup
+[Watch the preview](preview.mp4) · [Full reel, silent](https://github.com/Nightteye/ASCII/releases/download/reels-v1/last-christmas.mp4) · [All reels](../../README.md)
 
-Install Node.js 24, npm and FFmpeg with libx264. From the repository root run `npm install` and `npx playwright install chromium`. Set `BROWSER_PATH` to use another Chromium executable.
+[village.js](songs/garland/village.js) draws the houses and clock tower. [gifts.js](songs/garland/gifts.js) handles the ornament and [square.js](songs/garland/square.js) lays out the lights.
 
-From the repository root prepare your own local recording.
+## Run locally
+
+The cut starts 27.95 seconds into *Last Christmas* by Wham! Use your own full recording.
+
+Follow the [setup instructions](../../README.md#run-locally) once. Start in the repository root and replace the example paths with your own.
 
 ```powershell
-node prepare.mjs last-christmas "C:/Music/song.flac"
+node prepare.mjs last-christmas "./media/song.flac"
 Set-Location projects/last-christmas
 npm run preview
 ```
 
-Run npm run render to export the full movie. Preparation and rendering write local files in this project.
+From this project folder, run `npm run render` for the full export. Output goes to `renders/garland/`.
 
-## Rights
-
-See [LICENSE.txt](LICENSE.txt) for the creator’s terms. Music and third-party artwork are excluded and retain their respective rights. Cue timing may need adjustment for other recordings.
+[Personal use licence](LICENSE.txt) · [@worldsinwaveforms](https://www.instagram.com/worldsinwaveforms/)

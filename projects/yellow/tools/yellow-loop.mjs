@@ -121,13 +121,10 @@ try{
      if(err)throw err
      if(i+pages.length<count)pending.push(capture(i+pages.length))
      if(!ff.stdin.write(jpeg))await once(ff.stdin,'drain')
-     if(i%120===0)console.log(i,new Date().toISOString())
+     if(i%120===0)console.log(i, '/', count)
    }
    ff.stdin.end()
    if((await done)[0])throw Error('Video encode failed')
    run('-i',silent,'-i',out+'yellow.m4a','-map','0:v','-map','1:a','-c','copy','-movie_timescale','48000','-movflags','+faststart',out+'yellow-master.mp4')
  }
 }finally{await browser.close()}
-
-
-

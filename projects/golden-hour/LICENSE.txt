@@ -1,7 +1,21 @@
+worldsinwaveforms | Personal use licence
 Copyright © worldsinwaveforms. All rights reserved.
 
-I own the original code, animation, visual design and editing I created for my videos. I grant the individual recipient permission to download, read and run this project privately on their own computer for personal education only. You may keep the local copies and private renders needed for that purpose.
+This licence covers my original contributions to the code, animation, artwork and editing in this repository, including the previews and release files.
 
-Without my prior written permission, you may not share, upload, repost, publish, distribute, sell, remix, adapt or reuse my work in another project. This includes source files, public or shared repositories, clips, screenshots, screen recordings, generated HTML, renders and modified versions. No social media uploads, even with credit or without monetisation. Membership does not transfer ownership.
+What you can do
 
-Unauthorised use may infringe copyright. These terms apply to my original contributions only. Music, recordings, film footage, artwork, fonts and third-party software belong to their respective rights holders and remain subject to their own terms. No rights to third-party material are granted here. Nothing here limits rights that applicable law does not allow me to restrict.
+You may download the files, read the source and run it privately on your own computer for personal, non-commercial study. You may keep the local copies and renders you need for that purpose.
+
+When to ask first
+
+Please get my written permission before you share or publish any part of the work, use it in another project, adapt or remix it, or use it commercially. This includes reposting a reel, putting the code on a website, sharing a modified version, or using a clip, still, generated player or screen recording. Giving credit does not replace permission.
+
+For permission, message @worldsinwaveforms on Instagram. Tell me which piece you have in mind and how you would like to use it.
+https://www.instagram.com/worldsinwaveforms/
+
+Other rights
+
+Music, recordings, reference images, artwork and third-party software belong to their respective rights holders. This licence grants no rights to those materials. You are responsible for using local inputs you have permission to use.
+
+Nothing here limits rights you already have under applicable law or GitHub's Terms of Service. All other rights are reserved.

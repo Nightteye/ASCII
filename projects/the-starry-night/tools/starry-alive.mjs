@@ -22,8 +22,7 @@ fs.writeFileSync(html,'<!doctype html><html lang="en"><meta charset="utf-8"><met
  runtime+'\nconst painting=Uint8Array.from(atob("'+paint.toString('base64')+'"),x=>x.charCodeAt(0));\n'+
  'const reference=Uint8Array.from(atob("'+ref.toString('base64')+'"),x=>x.charCodeAt(0));\n'+fs.readFileSync(dir+'watch.js','utf8')+'</script></html>')
 if(mode==='html')process.exit()
-const brave='C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe'
-const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH||(fs.existsSync(brave)?brave:undefined),args:['--disable-gpu']})
+const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH,args:['--disable-gpu']})
 const assets={}
 try{
  const p=await browser.newPage({viewport:{width:1080,height:1920}})
@@ -72,7 +71,7 @@ if(mode==='proofs'){
  const end=once(enc,'exit')
  for(let i=0;i<1320;i++){
   if(!enc.stdin.write(grab(i/60)))await once(enc.stdin,'drain')
-  if(i%60===0)console.log(i,Date.now())
+  if(i%60===0)console.log('Frame', i)
  }
  enc.stdin.end()
  if((await end)[0])throw Error('FFmpeg failed')

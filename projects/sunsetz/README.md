@@ -1,15 +1,25 @@
 # Beach Sunset
 
-[![Animated preview](preview.gif)](preview.mp4)
+The sun stays just above the horizon. The moving part I cared about most was the light left on the sand as each wave pulls back.
 
-[Play the silent preview](preview.mp4) · [Download the full silent reel](https://github.com/Nightteye/ASCII/releases/download/reels-v1/sunsetz.mp4)
+[![Beach Sunset animated preview](preview.gif)](preview.mp4)
 
-## Local setup
+[Watch the preview](preview.mp4) · [Full reel, silent](https://github.com/Nightteye/ASCII/releases/download/reels-v1/sunsetz.mp4) · [All reels](../../README.md)
 
-Install Node.js 24, npm and FFmpeg with libx264. From the repository root run `npm install` and `npx playwright install chromium`. Set `BROWSER_PATH` to use another Chromium executable.
+[Breakers.js](songs/sunsetz-tide/Breakers.js) follows the foam along the shore. [Sunlight.glsl](songs/sunsetz-tide/Sunlight.glsl) breaks up the reflection across the water.
 
-Set SUNSETZ_FLAC to your own local recording. Run npm run preview for stills or npm run render for the movie. WebGL2 is required.
+## Run locally
 
-## Rights
+The cut follows *Sunsetz* by Cigarettes After Sex. Set the path to a local recording before running the preview.
 
-See [LICENSE.txt](LICENSE.txt) for the creator’s terms. Music and third-party artwork are excluded and retain their respective rights. Cue timing may need adjustment for other recordings.
+Follow the [setup instructions](../../README.md#run-locally) once. Start in the repository root and replace the example paths with your own.
+
+```powershell
+$env:SUNSETZ_FLAC = (Resolve-Path "./media/song.flac").Path
+Set-Location projects/sunsetz
+npm run preview
+```
+
+From this project folder, run `npm run render` for the full export. Output goes to `renders/sunsetz-tide/`.
+
+[Personal use licence](LICENSE.txt) · [@worldsinwaveforms](https://www.instagram.com/worldsinwaveforms/)

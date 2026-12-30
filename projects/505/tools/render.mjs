@@ -11,8 +11,7 @@ const out='renders/'+(stills?'stills':test?'test-v2':'505-cut')+(weight>2?'-bold
 fs.mkdirSync(out,{recursive:true})
 await build({configLoader:'native',logLevel:'error'})
 const server=await preview({configLoader:'native',preview:{host:'127.0.0.1'},logLevel:'error'})
-const brave='C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe'
-const executablePath=process.env.BROWSER_PATH||(fs.existsSync(brave)?brave:undefined)
+const executablePath=process.env.BROWSER_PATH
 let browser
 try{
   browser=await chromium.launch({executablePath,args:['--enable-gpu']})
@@ -24,7 +23,9 @@ try{
   await page.waitForFunction(()=>!!window.capture,null,{timeout:15000})
   const gpu=await page.evaluate(()=>{
     const g=document.createElement('canvas').getContext('webgl2')
-    return g.getParameter(g.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL)
+    if (!g) throw Error('WebGL2 is required for 505')
+    const info = g.getExtension('WEBGL_debug_renderer_info')
+    return g.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : g.RENDERER)
   })
   const hash=createHash('sha256')
   for(const file of fs.readdirSync('dist',{recursive:true}).sort())if(fs.statSync('dist/'+file).isFile())hash.update(fs.readFileSync('dist/'+file))
@@ -37,7 +38,7 @@ try{
   const checks=fs.existsSync(cache)?JSON.parse(fs.readFileSync(cache)):{}
   const digest=data=>createHash('sha256').update(data).digest('hex')
   fs.writeFileSync(out+'/manifest.json',JSON.stringify(meta))
-  console.log(gpu,dir)
+  console.log('Saving frames to', dir)
   const start=Date.now()
   for(const f of frames){
     const file=dir+'/'+String(f).padStart(4,'0')+'.png'

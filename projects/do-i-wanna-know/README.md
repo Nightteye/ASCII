@@ -1,23 +1,25 @@
 # Do I Wanna Know? / Arctic Monkeys
 
-[![Animated preview](preview.gif)](preview.mp4)
+The line on the cover becomes a road through the mountains. Follow the last bend to see where it ends up.
 
-[Play the silent preview](preview.mp4) · [Download the full silent reel](https://github.com/Nightteye/ASCII/releases/download/reels-v1/do-i-wanna-know.mp4)
+[![Do I Wanna Know? / Arctic Monkeys animated preview](preview.gif)](preview.mp4)
 
-## Local setup
+[Watch the preview](preview.mp4) · [Full reel, silent](https://github.com/Nightteye/ASCII/releases/download/reels-v1/do-i-wanna-know.mp4) · [All reels](../../README.md)
 
-Install Node.js 24, npm and FFmpeg with libx264. From the repository root run `npm install` and `npx playwright install chromium`. Set `BROWSER_PATH` to use another Chromium executable.
+[valley.js](songs/am-home/valley.js) draws the terrain. In [ascent.js](songs/am-home/ascent.js), the road and the shoulders come together to form the line again.
 
-From the repository root prepare your own local recording.
+## Run locally
+
+Use your own full recording. The cover waveform is drawn in code.
+
+Follow the [setup instructions](../../README.md#run-locally) once. Start in the repository root and replace the example paths with your own.
 
 ```powershell
-node prepare.mjs do-i-wanna-know "C:/Music/song.flac"
+node prepare.mjs do-i-wanna-know "./media/song.flac"
 Set-Location projects/do-i-wanna-know
 npm run preview
 ```
 
-Run npm run render to export the full movie. Preparation and rendering write local files in this project.
+From this project folder, run `npm run render` for the full export. Output goes to `renders/am-home/`.
 
-## Rights
-
-See [LICENSE.txt](LICENSE.txt) for the creator’s terms. Music and third-party artwork are excluded and retain their respective rights. Cue timing may need adjustment for other recordings.
+[Personal use licence](LICENSE.txt) · [@worldsinwaveforms](https://www.instagram.com/worldsinwaveforms/)

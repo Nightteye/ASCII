@@ -48,8 +48,7 @@ fs.writeFileSync(file,`<!doctype html><html lang="en"><meta charset="utf-8"><met
 <script>const source=${JSON.stringify(read('MilkyTwilight'))}, envelope=${JSON.stringify(envelope)}
 ${['MilkyTwilight','print','map','oak','field','return','dance','player'].map(read).join('\n')}
 </script></html>`)
-const brave='C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe'
-const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH||(fs.existsSync(brave)?brave:undefined),args:['--disable-gpu']})
+const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH,args:['--disable-gpu']})
 try{
  async function open(){
   const page=await browser.newPage()

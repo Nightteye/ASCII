@@ -1,0 +1,14 @@
+{
+  "name": "worldsinwaveforms-northern-lights",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "scripts": {
+    "player": "node tools/northern-lights.mjs html",
+    "preview": "node tools/northern-lights.mjs stills 5.4 12 19.7",
+    "render": "node tools/northern-lights.mjs movie"
+  },
+  "dependencies": {
+    "playwright": "1.66.1"
+  }
+}

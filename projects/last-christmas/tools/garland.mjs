@@ -31,8 +31,7 @@ fs.writeFileSync(file,`<!doctype html><html lang="en"><meta charset="utf-8"><met
 <script>const source=${JSON.stringify(read('Noel'))}, envelope=${JSON.stringify(envelope)}
 ${['Noel','type','valley','panel','village','flight','gifts','passage','square','player'].map(read).join('\n')}
 </script></html>`)
-const brave='C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe'
-const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH||(fs.existsSync(brave)?brave:undefined),args:['--disable-gpu']})
+const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH,args:['--disable-gpu']})
 try{
  async function open(){
   const page=await browser.newPage()
@@ -68,27 +67,3 @@ try{
   run('-i',silent,'-i',out+'noel.m4a','-map','0:v','-map','1:a','-c','copy','-movflags','+faststart',out+'Noel-master.mp4')
  }
 }finally{await browser.close()}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

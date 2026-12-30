@@ -31,7 +31,9 @@ await p.route('http://localhost:7854/**',route=>{
 })
 await p.goto('http://localhost:7854/')
 await p.evaluate(async()=>{window.T=await import('/three.module.js')})
-let logCount=0;p.on("console",m=>{if(logCount++<4)console.log(m.text().slice(0,500))})
+p.on('console', message => {
+  if (message.type() === 'error') console.error(message.text())
+})
 await p.addScriptTag({content:code})
 await p.evaluate(async ([img,src])=>{window.art=new Image();art.src=img;await art.decode();setup(src)},['data:image/png;base64,'+fs.readFileSync('renders/circe/cover.png').toString('base64'),code])
 const frame=async i=>Buffer.from(await p.evaluate(args=>draw(...args),[i,...bands[i]]),'base64')
@@ -43,17 +45,10 @@ if(!process.argv.includes('--movie')){
  const done=once(enc,'exit')
  for(let i=0;i<1800;i++){
    if(!enc.stdin.write(await frame(i)))await once(enc.stdin,'drain')
-   if(i%120===0)console.log(i,new Date().toISOString())
+   if(i%120===0)console.log(i, '/ 1800')
  }
  enc.stdin.end()
  if((await done)[0])throw Error('encode failed')
- // Reuse the original-speed cut's encoded audio including its fade.
  execFileSync('ffmpeg',['-v','error','-y','-i',dir+'002-Circe-silent.mp4','-i','renders/circe/music.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','320k','-movflags','+faststart',dir+'002-Circe.mp4'])
 }
 }finally{await browser.close()}
-
-
-
-
-
-

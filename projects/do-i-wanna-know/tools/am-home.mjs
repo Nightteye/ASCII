@@ -13,6 +13,7 @@ if(args[0]==='--audio'){
  run('-ss','71.57','-i',args[1],'-vn','-t','48','-filter_complex',
  'atrim=duration=48.075,asplit[a][b];[a]atrim=start=48,asetpts=PTS-STARTPTS[tail];[b]atrim=end=48,asetpts=PTS-STARTPTS[main];[tail][main]acrossfade=d=0.075:c1=tri:c2=tri',
  '-ar','48000','-b:a','320k',out+'am.m4a'); args.splice(0,2)
+ if(args.includes('--audio-only')) process.exit(0)
 }
 const pcm=run('-i',out+'am.m4a','-af','lowpass=f=110','-ar','12000','-ac','1','-f','f32le','-')
 const samples=new Float32Array(pcm.buffer,pcm.byteOffset,pcm.length/4)
@@ -32,8 +33,7 @@ fs.writeFileSync(file,`<!doctype html><html lang="en"><meta charset="utf-8"><met
 <script>const source=${JSON.stringify(read('CrawlingBack'))}, envelope=${JSON.stringify(envelope)}
 ${['CrawlingBack','type','valley','pass','panel','film','crossing','story','ascent'].map(read).join('\n')}
 </script></html>`)
-const brave='C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe'
-const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH||(fs.existsSync(brave)?brave:undefined),args:['--disable-gpu']})
+const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH,args:['--disable-gpu']})
 try{
  async function open(){
   const page=await browser.newPage()
@@ -69,17 +69,3 @@ try{
   run('-i',silent,'-i',out+'am.m4a','-map','0:v','-map','1:a','-c','copy','-movflags','+faststart',out+'CrawlingBack-master.mp4')
  }
 }finally{await browser.close()}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
