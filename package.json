@@ -1,0 +1,20 @@
+{
+  "name": "worldsinwaveforms-ascii-studies",
+  "version": "1.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "prepare-project": "node prepare.mjs",
+    "check": "node check.mjs"
+  },
+  "dependencies": {
+    "@types/node": "26.6.12",
+    "@types/three": "0.187.0",
+    "fft.js": "4.0.4",
+    "playwright": "1.66.1",
+    "three": "0.187.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.4"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "worldsinwaveforms-circe",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "preview": "node tools/circe-solar.mjs 0 300",
+    "render": "node tools/circe-solar.mjs --movie"
+  },
+  "dependencies": {
+    "playwright": "1.66.1",
+    "three": "0.187.0"
+  }
+}

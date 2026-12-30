@@ -1,0 +1,13 @@
+{
+  "name": "worldsinwaveforms-line-without-a-hook",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "preview": "node tools/loose-ends.mjs 0 5 13",
+    "render": "node tools/loose-ends.mjs --movie"
+  },
+  "dependencies": {
+    "playwright": "1.66.1"
+  }
+}

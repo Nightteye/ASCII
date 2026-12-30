@@ -1,0 +1,13 @@
+{
+  "name": "worldsinwaveforms-the-starry-night",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "preview": "node tools/starry-alive.mjs stills --type",
+    "render": "node tools/starry-alive.mjs movie --type"
+  },
+  "dependencies": {
+    "playwright": "1.66.1"
+  }
+}

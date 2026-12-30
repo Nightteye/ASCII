@@ -1,0 +1,13 @@
+{
+  "name": "worldsinwaveforms-golden-hour",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "scripts": {
+    "preview": "node tools/hanami-final.mjs stills",
+    "render": "node tools/hanami-final.mjs movie"
+  },
+  "dependencies": {
+    "playwright": "1.66.1"
+  }
+}

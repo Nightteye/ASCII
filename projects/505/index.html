@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><link rel="icon" href="data:,"><meta charset="utf-8"><title>505 / Through the Window</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;background:#161616;color:#edeade;font:14px Consolas,monospace;display:grid;justify-content:center;align-content:center;min-height:100svh}
+canvas{width:min(96vw,46vh);display:block;box-shadow:0 0 45px #0006}footer{margin-top:18px;display:flex;align-items:center;gap:12px}
+input{flex:1;width:0;accent-color:#ffcc39}button{font:inherit;background:#ffcc39;border:none;padding:8px 12px;cursor:pointer}audio{display:none}
+aside{display:flex;justify-content:space-between;align-items:center;color:#bfbab0;margin-top:12px;font-size:12px}
+select{background:#161616;color:#efece6;padding:5px;border:1px solid #555;font:inherit}
+</style></head><body><canvas></canvas><audio src="/session/clip.wav" preload="auto"></audio>
+<footer><button>Play</button><input type="range" min="0" max="2549" value="0" aria-label="Frame"><output></output></footer>
+<aside><label>Loop <select id="loop"><option value="0,2550">Full take</option><option value="270,450">Window</option><option value="480,850">Interior</option><option value="850,1654">Orbit</option><option value="1654,2550">Return</option></select></label><span>← / → &nbsp; Step a frame</span></aside>
+<script type="module" src="/src/main.ts"></script></body></html>
+
