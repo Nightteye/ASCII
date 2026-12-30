@@ -1,4 +1,4 @@
-# Golden Hour · Cherry Blossom Garden
+# Cherry Blossom Garden
 
 [![Animated preview](preview.gif)](preview.mp4)
 

@@ -1,4 +1,4 @@
-# Sunsetz · Beach Sunset
+# Beach Sunset
 
 [![Animated preview](preview.gif)](preview.mp4)
 
